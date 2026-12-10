@@ -70,3 +70,34 @@ def test_classify_call_source():
         "Other/Unknown",
     ]
 
+
+from src.calls_for_service import add_priority_features
+
+
+def test_add_priority_features():
+    data = pd.DataFrame({
+        "Priority": [
+            "Level 0",
+            "Level 1",
+            "Level 1F",
+            "Level 2",
+            "Level 3",
+            "Level 4",
+            "Level",
+        ]
+    })
+
+    result = add_priority_features(data)
+
+    assert result["priority_group"].tolist() == [
+        "Officer already on scene",
+        "Immediate",
+        "Immediate",
+        "Within 20 minutes",
+        "Within 60 minutes",
+        "Within 90 minutes",
+        "Unspecified",
+    ]
+
+    assert pd.isna(result.loc[6, "priority_clean"])
+
