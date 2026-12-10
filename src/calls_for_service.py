@@ -103,3 +103,37 @@ def classify_call_source(data: pd.DataFrame) -> pd.DataFrame:
     result.loc[result["Source"].isin(officer_sources), "source_group"] = "Officer Initiated"
     result.loc[result["Source"].isin(community_sources), "source_group"] = "Community Initiated"
     return result
+
+def add_priority_features(data: pd.DataFrame) -> pd.DataFrame:
+    """Clean priority labels and add documented response-time categories.
+
+    Parameters
+    ----------
+    data : pandas.DataFrame
+        Calls for Service data containing a Priority column.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Copy of the data with priority_clean and priority_group columns.
+    """
+    result = data.copy()
+    priority = result["Priority"].str.strip()
+    result["priority_clean"] = priority.replace({"Level": pd.NA})
+
+    groups = {
+        "Level 0": "Officer already on scene",
+        "Level 1": "Immediate",
+        "Level 1F": "Immediate",
+        "Level 2": "Within 20 minutes",
+        "Level 3": "Within 60 minutes",
+        "Level 4": "Within 90 minutes",
+        "Level 5": "Within 90 minutes",
+        "Level 6": "Within 90 minutes",
+        "Level 9": "Within 90 minutes",
+    }
+
+    result["priority_group"] = (
+        result["priority_clean"].map(groups).fillna("Unspecified")
+    )
+    return result
