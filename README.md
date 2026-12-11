@@ -8,7 +8,7 @@
 
 This project analyzes public data from the Berkeley Police Department Transparency Hub to examine patterns in police activity across different types of records and interactions.
 
-Our analyses use multiple BPD datasets. We examine Calls for Service to understand how incident type relates to assigned priority, timing, and whether calls are officer initiated or community initiated. We also examine Stop Data to investigate [PLACEHOLDER], and Crime Data to investigate [PLACEHOLDER].
+Our analyses use multiple BPD datasets. We examine Calls for Service to understand how incident type relates to assigned priority, timing, and whether calls are officer initiated or community initiated. We also examine Stop Data to investigate [PLACEHOLDER], and Crime Data to investigate geographic and temporal patterns in reported crime incidents.
 
 ## Research Questions
 
@@ -24,7 +24,8 @@ Our analyses use multiple BPD datasets. We examine Calls for Service to understa
 
 ### Crime Data
 
-[PLACEHOLDER]
+1. How does the frequency and distribution of reported crime incidents vary across different areas of Berkeley, and are certain areas associated with higher concentrations of specific crime categories?
+2. How have reported crime frequencies changed over time in Berkeley, and how do crime patterns vary by hour of day, day of the week, and month across different crime categories?
 
 ## Data Sources
 
@@ -43,7 +44,9 @@ The Calls for Service dataset contains incidents entered into BPD's dispatch sys
 
 ### Crime Data
 
-[PLACEHOLDER]
+The Crime Data (Arrests) dataset contains crime-related records from BPD. Our analysis examines geographic distributions, offense categories, and temporal patterns from 2016 through 2026. Timestamps were converted from UTC to Berkeley local time before deriving temporal variables. The cleaned dataset contains 107,305 unique crime cases, with temporal analyses restricted to complete calendar years from 2016 through 2025.
+
+- [Berkeley Police Transparency Hub — Crime Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/)
 
 ## Repository Structure
 
@@ -53,11 +56,12 @@ analysis/
     02_call_timing.ipynb
     03_call_source.ipynb
     [STOP DATA PLACEHOLDER]
-    [CRIME DATA PLACEHOLDER]
+    crime_analysis.ipynb
 
 data/
     calls_for_service.csv
     calls_for_service_codebook.md
+    crime_cases.csv
     processed/
         calls_for_service_2025.csv
     [PLACEHOLDER]
@@ -69,6 +73,14 @@ outputs/
         call_type_by_day.png
         call_type_by_source.png
         priority_by_source.png
+        crime_annual_trends.png
+        crime_by_block.png
+        crime_by_hour.png
+        crime_by_zip.png
+        crime_category_heatmap.png
+        crime_category_proportions.png
+        crime_monthly_category_heatmap.png
+        crime_weekday_hour_heatmap.png
     tables/
         call_type_priority_summary.csv
         call_type_by_hour.csv
@@ -82,9 +94,11 @@ scripts/
 src/
     __init__.py
     calls_for_service.py
+    crime_functions.py
 
 tests/
     test_calls_for_service.py
+    test_crime_functions.py
 
 main.ipynb
 README.md
@@ -149,6 +163,14 @@ tests/test_calls_for_service.py
 ```
 
 They test datetime preparation, year filtering, time-feature creation, call-source classification, and priority classification.
+
+The Crime Data tests are located in:
+
+```text
+tests/test_crime_functions.py
+```
+
+They test data cleaning, temporal feature extraction, geographic summaries, crime category summaries, and temporal summaries.
 
 [PLACEHOLDER]
 
