@@ -1,5 +1,11 @@
 import pandas as pd
-from functions import clean_data, calculate_rate, prepare_stops
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.stop_functions import calculate_rate, clean_data, prepare_stops
 
 # Test that duplicates are removed and only data from 2024 to present
 def test_clean_data():
@@ -8,7 +14,7 @@ def test_clean_data():
         "Value": [1, 1, 2]
     })
 
-    result = clean_data(df, ["Date", "Value"], "Date")
+    result = clean_data(df, "Date")
 
     assert len(result) == 1
     assert result["Date"].dt.year.iloc[0] == 2024
@@ -28,11 +34,23 @@ def test_calculate_rate():
 # Test that boolean columns correctly identify force actions and stop reasons
 def test_prepare_stops():
     df = pd.DataFrame({
-        "ForceActionsTaken": ["Handcuffed or flex cuffed", None],
+        "LEA_Record_ID": [1, 2],
+        "PersonNum": [1, 1],
+        "StopDate": ["2024-01-01", "2024-01-01"],
+        "StopTime": ["12:00", "13:00"],
+        "TypeOfStopDesc": ["Vehicular Stop", "Pedestrian Stop"],
+        "PerceivedEthnicity": ["Asian", "White"],
+        "PerceivedGender": ["Male", "Female"],
+        "PerceivedAge": [20, 35],
+        "CallForService": [None, None],
+        "WelfareWellnessCheck": [None, None],
+        "InfoBasedStop": [None, None],
         "TrafficViolationType": ["Moving violation", None],
         "BasisOfSuspicion": [None, "Matched suspect description"],
         "ProbableCause": [None, None],
-        "PerceivedAge": [20, 35]
+        "ForceActionsTaken": ["Handcuffed or flex cuffed", None],
+        "ResultOfStop": ["No action", "No action"],
+        "StopDuration": [10, 20]
     })
 
     result = prepare_stops(df)
@@ -41,3 +59,4 @@ def test_prepare_stops():
     assert result["TrafficStop"].tolist() == [True, False]
     assert result["ReasonableSuspicion"].tolist() == [False, True]
     assert result["ProbableCauseStop"].tolist() == [False, False]
+    assert result["StopDuration"].tolist() == [10, 20]

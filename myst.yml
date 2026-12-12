@@ -1,0 +1,40 @@
+version: 1
+
+project:
+  title: Berkeley Police Transparency Analysis
+  description: An analysis of geographic, temporal, and operational patterns in Berkeley police activity.
+  authors:
+    - name: Apple Mistry
+    - name: Patrick Abarca
+    - name: Obaid Nasri
+  github: https://github.com/UCB-stat159-f26/final-project-team-9
+
+  toc:
+    - file: README.md
+      title: Project Overview
+    - file: main.ipynb
+      title: Main Narrative
+    - title: Calls for Service
+      children:
+        - file: analysis/01_call_priority.ipynb
+          title: Call Type and Priority
+        - file: analysis/02_call_timing.ipynb
+          title: Timing of Calls
+        - file: analysis/03_call_source.ipynb
+          title: Call Sources
+    - title: Stop Data
+      children:
+        - file: analysis/force_analysis.ipynb
+          title: Use of Force
+        - file: analysis/stop_duration_analysis.ipynb
+          title: Stop Duration
+    - title: Crime Data
+      children:
+        - file: analysis/crime_analysis.ipynb
+          title: Geographic and Temporal Crime Analysis
+    - file: instructions.md
+      title: Project Instructions
+
+site:
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
+  title: Berkeley Police Transparency Analysis

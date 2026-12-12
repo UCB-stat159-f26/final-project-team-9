@@ -44,7 +44,7 @@ def prepare_stops(df):
         "TypeOfStopDesc", "PerceivedEthnicity", "PerceivedGender",
         "PerceivedAge", "CallForService", "WelfareWellnessCheck",
         "InfoBasedStop", "TrafficViolationType", "BasisOfSuspicion",
-        "ProbableCause", "ForceActionsTaken", "ResultOfStop"
+        "ProbableCause", "ForceActionsTaken", "ResultOfStop", "StopDuration"
     ]
     df = df[columns].copy()
 
