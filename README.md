@@ -1,8 +1,8 @@
 # Berkeley Police Transparency Analysis
 
-[![Binder](https://mybinder.org/badge_logo.svg)]([BINDER-LINK])
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-9/main)
 
-[Project Website]([MYST-WEBSITE-LINK])
+[Project Website](https://ucb-stat159-f26.github.io/final-project-team-9/)
 
 ## Overview
 
@@ -46,7 +46,7 @@ The Calls for Service dataset contains incidents entered into BPD's dispatch sys
 
 The Crime Data (Arrests) dataset contains crime-related records from BPD. Our analysis examines geographic distributions, offense categories, and temporal patterns from 2016 through 2026. Timestamps were converted from UTC to Berkeley local time before deriving temporal variables. The cleaned dataset contains 107,305 unique crime cases, with temporal analyses restricted to complete calendar years from 2016 through 2025.
 
-- [Berkeley Police Transparency Hub — Crime Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/)
+- [Berkeley Police Transparency Hub — Crime Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/4f77ec668f354c24aeabc101cfc23e35/explore)
 
 ## Repository Structure
 
@@ -178,7 +178,7 @@ They test data cleaning, temporal feature extraction, geographic summaries, crim
 
 The project MyST website can be accessed here:
 
-[PROJECT WEBSITE]([MYST-WEBSITE-LINK])
+[PROJECT WEBSITE](https://ucb-stat159-f26.github.io/final-project-team-9/)
 
 The website contains the main project narrative and the individual analysis notebooks.
 
@@ -186,7 +186,7 @@ The website contains the main project narrative and the individual analysis note
 
 The project can be launched interactively through Binder:
 
-[BINDER LINK]([BINDER-LINK])
+[BINDER LINK](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-9/main)
 
 ## Team
 
