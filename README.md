@@ -8,7 +8,7 @@
 
 This project analyzes public data from the Berkeley Police Department Transparency Hub to examine patterns in police activity across different types of records and interactions.
 
-Our analyses use multiple BPD datasets. We examine Calls for Service to understand how incident type relates to assigned priority, timing, and whether calls are officer initiated or community initiated. We also examine Stop Data to investigate [PLACEHOLDER], and Crime Data to investigate geographic and temporal patterns in reported crime incidents.
+Our analyses use multiple BPD datasets. We examine Calls for Service to understand how incident type relates to assigned priority, timing, and whether calls are officer initiated or community initiated. We also examine Stop Data to investigate patterns in recorded use of force and stop duration, and Crime Data to investigate geographic and temporal patterns in reported crime incidents.
 
 ## Research Questions
 
@@ -20,7 +20,8 @@ Our analyses use multiple BPD datasets. We examine Calls for Service to understa
 
 ### Stop Data
 
-[PLACEHOLDER]
+1. How does the recorded use of force vary by perceived ethnicity and basis of suspicion, and how do the rates change when handcuffing is excluded?
+2. How long do police stops typically last, and how is stop duration distributed?
 
 ### Crime Data
 
@@ -40,7 +41,9 @@ The Calls for Service dataset contains incidents entered into BPD's dispatch sys
 
 ### Stop Data
 
-[PLACEHOLDER]
+The Stop Data dataset contains records for people involved in Berkeley police stops. Our analysis uses records from January 2024 through May 2026 and examines how recorded force varies by perceived ethnicity and stop reason, as well as how stop duration varies by outcome, reason, and type. We removed duplicate records and records without a valid stop date. The cleaned dataset contains 10,931 person-level records across 10,650 distinct stops.
+
+- [Berkeley Police Transparency Hub — Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/stop-data)
 
 ### Crime Data
 
@@ -55,16 +58,20 @@ analysis/
     01_call_priority.ipynb
     02_call_timing.ipynb
     03_call_source.ipynb
-    [STOP DATA PLACEHOLDER]
+    force_analysis.ipynb
+    stop_duration_analysis.ipynb
     crime_analysis.ipynb
+    stop_data_eda.ipynb
 
 data/
     calls_for_service.csv
     calls_for_service_codebook.md
     crime_cases.csv
+    stops_clean.csv
+    stops_analysis.csv
+    stops_codebook.md
     processed/
         calls_for_service_2025.csv
-    [PLACEHOLDER]
 
 outputs/
     figures/
@@ -81,6 +88,12 @@ outputs/
         crime_category_proportions.png
         crime_monthly_category_heatmap.png
         crime_weekday_hour_heatmap.png
+        force_by_ethnicity_cuff.png
+        force_by_ethnicity_reason.png
+        stop_data_distr.png
+        stop_len_outcome.png
+        stop_len_reason.png
+        stop_len_type.png
     tables/
         call_type_priority_summary.csv
         call_type_by_hour.csv
@@ -90,15 +103,18 @@ outputs/
 
 scripts/
     01_prepare_calls_for_service.py
+    02_prepare_stop_data.py
 
 src/
     __init__.py
     calls_for_service.py
     crime_functions.py
+    stop_functions.py
 
 tests/
     test_calls_for_service.py
     test_crime_functions.py
+    test_stop_functions.py
 
 main.ipynb
 README.md
@@ -125,7 +141,7 @@ Create the Conda environment:
 
 ```bash
 conda env create -f environment.yml
-conda activate [ENVIRONMENT-NAME]
+conda activate berkeley-police-transparency
 ```
 
 Alternatively:
@@ -169,10 +185,13 @@ The Crime Data tests are located in:
 ```text
 tests/test_crime_functions.py
 ```
+The Stop Data tests are located in:
 
-They test data cleaning, temporal feature extraction, geographic summaries, crime category summaries, and temporal summaries.
+```text
+tests/test_stop_functions.py
+```
 
-[PLACEHOLDER]
+They test date filtering, duplicate removal, force-rate calculations, and how the force and stop-reason indicators are created.
 
 ## Project Website
 

@@ -22,6 +22,12 @@ project:
           title: Timing of Calls
         - file: analysis/03_call_source.ipynb
           title: Call Sources
+    - title: Stop Data
+      children:
+        - file: analysis/force_analysis.ipynb
+          title: Use of Force
+        - file: analysis/stop_duration_analysis.ipynb
+          title: Stop Duration
     - title: Crime Data
       children:
         - file: analysis/crime_analysis.ipynb
